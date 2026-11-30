@@ -1,0 +1,6 @@
+main { max-width: 900px; margin: 0 auto; padding: 16px; }
+.resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.resumo strong { display: block; font-size: 1.5rem; }
+.positivo { color: #2e7d32; }
+.negativo { color: #c62828; }
+.erro { background: #ffebee; color: #c62828; padding: 12px; border-radius: 8px; }

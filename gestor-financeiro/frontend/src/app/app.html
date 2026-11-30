@@ -1,0 +1,33 @@
+<main>
+  <h1>Gestor Financeiro Pessoal</h1>
+
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+
+  <section class="resumo">
+    <div class="cartao">Receitas <strong class="positivo">{{ receitas() | currency: 'BRL' }}</strong></div>
+    <div class="cartao">Despesas <strong class="negativo">{{ despesas() | currency: 'BRL' }}</strong></div>
+    <div class="cartao">
+      Saldo
+      <strong [class.positivo]="saldo() >= 0" [class.negativo]="saldo() < 0">
+        {{ saldo() | currency: 'BRL' }}
+      </strong>
+    </div>
+  </section>
+
+  <app-formulario
+    #formulario
+    [movimentacao]="emEdicao()"
+    (salvar)="salvar($event, formulario)"
+    (cancelar)="emEdicao.set(null)"
+  />
+
+  <app-lista
+    [movimentacoes]="movimentacoes()"
+    (editar)="emEdicao.set($event)"
+    (excluir)="excluir($event)"
+  />
+
+  <app-grafico [movimentacoes]="movimentacoes()" />
+</main>
